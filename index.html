@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KataKu — Belajar Kosakata Bahasa Inggris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav" aria-label="Navigasi utama">
+    <a href="#" class="brand" onclick="showPage('home');return false;"><span class="brand-mark">📚</span> KataKu</a>
+    <div class="nav-links">
+      <a href="#" class="active" data-page="home" onclick="showPage('home');return false;">Beranda</a>
+      <a href="#" data-page="learn" onclick="showPage('learn');return false;">Topik Belajar</a>
+      <a href="#" data-page="quiz" onclick="startQuiz();return false;">Kuis & Permainan</a>
+      <a href="#" data-page="stars" onclick="showPage('stars');return false;">Bintang Saya</a>
+      <a href="#" data-page="guide" onclick="showPage('guide');return false;">Panduan</a>
+    </div>
+    <button class="btn btn-outline" onclick="showPage('guide')">Masuk</button>
+  </nav>
+</header>
+<main>
+  <section id="home" class="page active">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">🌈 Belajar jadi menyenangkan</span>
+        <h1>Hai, teman!<br>Mari belajar <span>Bahasa Inggris.</span></h1>
+        <p>Kenali hewan, buah, warna, dan angka melalui gambar seru, suara, serta kuis singkat. Yuk, mulai petualanganmu!</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openTopic('Hewan')">🚀 Mulai Belajar</button>
+          <button class="btn btn-yellow" onclick="startQuiz()">⭐ Coba Kuis</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun">🦊</div><div class="float one">🍎</div><div class="float two">🔤</div><div class="float three">⭐</div>
+      </div>
+    </div>
+    <div class="section-head"><div><h2>Pilih topik favoritmu</h2><p>Belajar sedikit demi sedikit setiap hari.</p></div></div>
+    <div class="topic-grid">
+      <button class="topic-card" onclick="openTopic('Hewan')"><div class="topic-emoji animals">🐱</div><h3>Hewan</h3><p>6 kosakata seru</p></button>
+      <button class="topic-card" onclick="openTopic('Buah')"><div class="topic-emoji fruits">🍉</div><h3>Buah</h3><p>6 kosakata segar</p></button>
+      <button class="topic-card" onclick="openTopic('Warna')"><div class="topic-emoji colors">🎨</div><h3>Warna</h3><p>6 warna ceria</p></button>
+      <button class="topic-card" onclick="openTopic('Angka')"><div class="topic-emoji numbers">🔢</div><h3>Angka</h3><p>10 angka dasar</p></button>
+    </div>
+    <div class="daily">
+      <div class="daily-icon">🧩</div><div class="daily-text"><h3>Kuis hari ini</h3><p>Uji ingatanmu dengan menebak gambar. Kumpulkan bintang setiap menjawab benar!</p></div>
+      <button class="btn btn-primary" onclick="startQuiz()">Main sekarang →</button>
+    </div>
+  </section>
+
+  <section id="learn" class="page">
+    <h1 style="font-size:2.5rem;margin-bottom:8px;">Belajar Kosakata <span style="color:var(--blue)">📖</span></h1>
+    <p class="subhead">Lihat gambarnya, dengarkan pengucapannya, lalu ingat kata Bahasa Inggrisnya.</p>
+    <div class="panel">
+      <div class="breadcrumb"><button onclick="showPage('home')">Beranda</button> › <span id="crumb-topic">Hewan</span> › Kartu kosakata</div>
+      <div class="progress-wrap"><strong id="learn-count">Kartu 1 dari 6</strong><div class="progress"><span id="learn-progress"></span></div></div>
+      <div class="flash-layout">
+        <div class="flash-art" id="flash-emoji">🐱</div>
+        <div>
+          <div class="word-label" id="word-topic">KOSAKATA HEWAN</div>
+          <h2 class="word-title" id="word-en">Cat</h2>
+          <p class="pronounce" id="word-pronounce">Cara baca: ket</p>
+          <p class="meaning" id="word-id">Artinya: Kucing</p>
+          <button class="btn btn-yellow" onclick="speakWord()">🔊 Dengarkan Suara</button>
+          <div class="flash-actions">
+            <button class="btn btn-outline" onclick="moveCard(-1)">← Sebelumnya</button>
+            <button class="btn btn-primary" onclick="moveCard(1)">Selanjutnya →</button>
+          </div>
+        </div>
+      </div>
+      <div class="word-chips" id="word-chips"></div>
+      <div style="text-align:center;margin-top:22px;"><button class="btn btn-light" onclick="startQuiz()">Latihan Topik Ini ✨</button></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="page">
+    <h1 style="font-size:2.5rem;margin-bottom:8px;">Kuis Tebak Gambar 🎯</h1>
+    <p class="subhead">Pilih kata yang sesuai dengan gambar. Ada 5 soal untuk kamu!</p>
+    <div class="panel quiz-card" id="quiz-content">
+      <div class="quiz-top"><strong id="quiz-number">Soal 1 dari 5</strong><div class="stars">⭐ <span id="quiz-stars">0</span> bintang</div></div>
+      <div class="progress-wrap"><div class="progress"><span id="quiz-progress"></span></div><span id="quiz-percent">20%</span></div>
+      <p class="quiz-question">Apa Bahasa Inggris dari gambar ini?</p>
+      <div class="quiz-image" id="quiz-image">🐱</div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="quiz-footer"><button class="btn btn-primary" id="check-btn" onclick="checkAnswer()">Periksa Jawaban ✓</button><button class="btn btn-yellow" id="next-btn" style="display:none" onclick="nextQuestion()">Soal Berikutnya →</button></div>
+    </div>
+  </section>
+
+  <section id="stars" class="page">
+    <h1 style="font-size:2.5rem;margin-bottom:8px;">Bintang Saya ⭐</h1>
+    <p class="subhead">Setiap latihan adalah pencapaian hebat. Terus semangat belajar!</p>
+    <div class="panel">
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;"><div style="font-size:4rem;">🏆</div><div><h2 style="margin:0 0 5px;">Kamu hebat!</h2><p style="margin:0;color:var(--muted)">Total bintang terkumpul</p><div style="font-size:2rem;font-weight:900;color:#c18b00;"><span id="total-stars">0</span> ⭐</div></div></div>
+      <div class="star-board" id="star-board"><div class="star-tile">✨</div><div class="star-tile">✨</div><div class="star-tile">✨</div></div>
+      <button class="btn btn-primary" onclick="startQuiz()">Kumpulkan Bintang Lagi</button>
+    </div>
+  </section>
+
+  <section id="guide" class="page">
+    <h1 style="font-size:2.5rem;margin-bottom:8px;">Untuk Guru & Orang Tua 💛</h1>
+    <p class="subhead">Panduan singkat untuk mendampingi anak belajar dengan KataKu.</p>
+    <div class="simple-grid">
+      <div class="info-card"><h3>👣 Cara menggunakan</h3><ol><li>Pilih salah satu topik di Beranda.</li><li>Lihat gambar dan baca kata Bahasa Inggrisnya.</li><li>Tekan tombol “Dengarkan Suara” untuk mendengar pelafalan.</li><li>Tekan “Latihan Topik Ini” atau buka Kuis untuk menguji pemahaman.</li><li>Lihat jumlah bintang yang didapat di halaman Bintang Saya.</li></ol></div>
+      <div class="info-card"><h3>📈 Memantau perkembangan</h3><p>Orang tua dan guru dapat melihat jumlah bintang yang dikumpulkan anak sebagai gambaran sederhana dari latihan yang telah diselesaikan.</p><p style="color:var(--muted);font-size:.9rem;">Catatan: versi demo ini belum menyimpan data ke akun atau mengirim laporan otomatis.</p></div>
+      <div class="info-card"><h3>🎯 Tujuan pembelajaran</h3><p>Mengenalkan kosakata dasar Bahasa Inggris tentang hewan, buah, warna, dan angka kepada siswa SD kelas 1–3 melalui gambar, suara, dan kuis.</p></div>
+      <div class="info-card"><h3>✉️ Kontak</h3><p>Untuk pertanyaan atau saran, silakan hubungi pengelola website melalui guru pendamping.</p><button class="btn btn-light" onclick="showToast('Terima kasih atas dukungannya!')">Kirim pesan</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-inner"><span><strong>📚 KataKu</strong> — Belajar kosakata Bahasa Inggris dasar.</span><span>Dirancang untuk siswa SD kelas 1–3 • Belajar dengan gembira! 🌈</span><span><a href="#" onclick="showPage('guide');return false;">Panduan</a> · <a href="#" onclick="showPage('guide');return false;">Kontak</a></span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
